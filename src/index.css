@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+   Spatial Design System
+   Calm, generous, confident. Nothing rushed, nothing over-designed.
+   Premium without being flashy. Quiet, but powerful.
+*/
+
+@layer base {
+  :root {
+    /* Core — Warm neutrals, generous depth */
+    --background: 0 0% 98%;
+    --foreground: 0 0% 9%;
+
+    /* Surfaces — Layered, translucent */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+
+    /* Primary — Restrained, confident */
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+
+    /* Secondary — Soft, supportive */
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 20%;
+
+    /* Muted — Receding, calm */
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 45%;
+
+    /* Accent — Minimal, purposeful */
+    --accent: 0 0% 93%;
+    --accent-foreground: 0 0% 9%;
+
+    /* Verdicts — Considered, not loud */
+    --verdict-real: 145 45% 42%;
+    --verdict-real-foreground: 0 0% 100%;
+    --verdict-real-bg: 145 30% 96%;
+    
+    --verdict-fake: 0 55% 50%;
+    --verdict-fake-foreground: 0 0% 100%;
+    --verdict-fake-bg: 0 40% 97%;
+    
+    --verdict-uncertain: 40 50% 50%;
+    --verdict-uncertain-foreground: 40 50% 10%;
+    --verdict-uncertain-bg: 40 40% 96%;
+
+    /* Destructive */
+    --destructive: 0 55% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders — Nearly invisible */
+    --border: 0 0% 91%;
+    --input: 0 0% 91%;
+    --ring: 0 0% 20%;
+
+    --radius: 1rem;
+
+    /* Shadows — Soft, spatial */
+    --shadow-xs: 0 1px 2px 0 hsl(0 0% 0% / 0.02);
+    --shadow-sm: 0 2px 8px -2px hsl(0 0% 0% / 0.04);
+    --shadow-md: 0 8px 24px -8px hsl(0 0% 0% / 0.06);
+    --shadow-lg: 0 16px 48px -16px hsl(0 0% 0% / 0.08);
+    --shadow-xl: 0 24px 64px -24px hsl(0 0% 0% / 0.1);
+    --shadow-card: 0 4px 32px -8px hsl(0 0% 0% / 0.04);
+    --shadow-glow: 0 0 0 1px hsl(0 0% 0% / 0.03);
+    --shadow-float: 0 20px 60px -20px hsl(0 0% 0% / 0.12);
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 20%;
+    --sidebar-primary: 0 0% 9%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 0 0% 95%;
+    --sidebar-accent-foreground: 0 0% 9%;
+    --sidebar-border: 0 0% 93%;
+    --sidebar-ring: 0 0% 20%;
+  }
+
+  .dark {
+    --background: 0 0% 6%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 0% 95%;
+    --primary-foreground: 0 0% 6%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 85%;
+
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 55%;
+
+    --accent: 0 0% 16%;
+    --accent-foreground: 0 0% 95%;
+
+    --verdict-real: 145 45% 50%;
+    --verdict-real-foreground: 0 0% 100%;
+    --verdict-real-bg: 145 30% 12%;
+    
+    --verdict-fake: 0 55% 55%;
+    --verdict-fake-foreground: 0 0% 100%;
+    --verdict-fake-bg: 0 40% 12%;
+    
+    --verdict-uncertain: 40 50% 55%;
+    --verdict-uncertain-foreground: 0 0% 100%;
+    --verdict-uncertain-bg: 40 40% 12%;
+
+    --destructive: 0 55% 55%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 0 0% 16%;
+    --input: 0 0% 14%;
+    --ring: 0 0% 80%;
+
+    --shadow-xs: 0 1px 2px 0 hsl(0 0% 0% / 0.2);
+    --shadow-sm: 0 2px 8px -2px hsl(0 0% 0% / 0.3);
+    --shadow-md: 0 8px 24px -8px hsl(0 0% 0% / 0.4);
+    --shadow-lg: 0 16px 48px -16px hsl(0 0% 0% / 0.5);
+    --shadow-xl: 0 24px 64px -24px hsl(0 0% 0% / 0.6);
+    --shadow-card: 0 4px 32px -8px hsl(0 0% 0% / 0.3);
+    --shadow-glow: 0 0 0 1px hsl(0 0% 100% / 0.05);
+    --shadow-float: 0 20px 60px -20px hsl(0 0% 0% / 0.5);
+
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 0 0% 85%;
+    --sidebar-primary: 0 0% 95%;
+    --sidebar-primary-foreground: 0 0% 6%;
+    --sidebar-accent: 0 0% 14%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 0 0% 14%;
+    --sidebar-ring: 0 0% 80%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    letter-spacing: -0.01em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    @apply font-light;
+  }
+
+  h2, h3 {
+    @apply font-normal;
+  }
+}
+
+@layer utilities {
+  /* Spatial utilities */
+  .glass {
+    @apply bg-background/80 backdrop-blur-2xl;
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glass-subtle {
+    @apply bg-background/60 backdrop-blur-xl;
+  }
+
+  .surface-float {
+    @apply bg-card;
+    box-shadow: var(--shadow-float);
+  }
+
+  .surface-elevated {
+    @apply bg-card;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Depth through translucency */
+  .depth-1 {
+    @apply bg-background/40 backdrop-blur-sm;
+  }
+
+  .depth-2 {
+    @apply bg-background/60 backdrop-blur-md;
+  }
+
+  .depth-3 {
+    @apply bg-background/80 backdrop-blur-lg;
+  }
+
+  /* Restrained animations */
+  .animate-float {
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .animate-breathe {
+    animation: breathe 6s ease-in-out infinite;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Physical interactions */
+  .interactive {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .interactive:hover {
+    @apply -translate-y-0.5;
+  }
+
+  .interactive:active {
+    @apply translate-y-0 scale-[0.98];
+  }
+
+  .press {
+    @apply transition-transform duration-150 ease-out active:scale-[0.97];
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes breathe {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.6; }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes fade-in-up {
+    from { 
+      opacity: 0; 
+      transform: translateY(16px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+
+  @keyframes scale-in {
+    from { 
+      opacity: 0; 
+      transform: scale(0.96); 
+    }
+    to { 
+      opacity: 1; 
+      transform: scale(1); 
+    }
+  }
+
+  @keyframes slide-up {
+    from { 
+      opacity: 0; 
+      transform: translateY(24px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+
+  /* Focus state — minimal but clear */
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground/10 focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+}
